@@ -5,7 +5,6 @@ on:
 
 env:
     CONTAINER_REGISTRY: docker.io
-    DOCKER_USERNAME: mydockeruser
     IMAGE_NAME: myapp   
     
 jobs:
@@ -14,22 +13,20 @@ jobs:
         steps:
           - name: Docker Build
             run: |
-                echo docker build -t $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest
+                echo docker build -t $CONTAINER_REGISTRY/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest
 
           - name: Docker Login
-            env:
-                DOCKER_PASSWORD: s3CuRePaSsW0rd
             run: |
-                echo docker login --username=$DOCKER_USERNAME --password=$DOCKER_PASSWORD
+                echo docker login --username=${{ vars.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_PASSWORD }} $CONTAINER_REGISTRY
 
           - name: Docker Publish
             run: |
-                echo docker push $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest        
+                echo docker push $CONTAINER_REGISTRY/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest        
 
     deploy:
         runs-on: ubuntu-latest
         steps:
           - name: Docker Run
             run: |
-                echo docker run -d -p 8080:80 $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest                     
+                echo docker run -d -p 8080:80 $CONTAINER_REGISTRY/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest                     
     
