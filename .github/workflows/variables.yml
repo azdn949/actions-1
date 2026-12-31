@@ -3,6 +3,7 @@ name: Exploring Variables and Jobs
 on:
   schedule:
     - cron: "*/1 * * * *" # Runs every minute
+      timezone: "Asia/Kolkata"
 
 env:
     CONTAINER_REGISTRY: docker.io
