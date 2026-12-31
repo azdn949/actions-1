@@ -28,9 +28,7 @@ jobs:
 
     deploy:
         needs: docker
-        concurrency:
-          group: production-deployment
-          cancel-in-progress: false
+        timeout-minutes: 1
         runs-on: ubuntu-latest
         steps:
           - name: Docker Run
