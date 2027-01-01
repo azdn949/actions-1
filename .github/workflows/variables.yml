@@ -2,7 +2,7 @@ name: Exploring Variables and Jobs
 
 on:
   workflow_dispatch:
-  # push:
+  push:
   #   branches:
   #     - main 
 
@@ -27,8 +27,8 @@ jobs:
                 echo docker push $CONTAINER_REGISTRY/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest        
 
     deploy:
+        if: github.ref == 'refs/heads/main'
         needs: docker
-        timeout-minutes: 1
         runs-on: ubuntu-latest
         steps:
           - name: Docker Run
