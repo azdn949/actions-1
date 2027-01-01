@@ -7,13 +7,21 @@ on:
 jobs:
   deploy:
     strategy:
+      fail-fast: false
+      max-parallel: 2
       matrix:
         os: [ubuntu-latest, ubuntu-20.04, windows-latest]
-        image: [hello-world, alpine]
+        images: [hello-world, alpine]
+        exclude:
+          - os: windows-latest
+            images: alpine
+        include:
+          - os: ubuntu-20.04
+            images: amd64/alpine
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Echo Docker Details
+      - name: Show Docker Info
         run: docker info
 
-      - name: Run ${{ matrix.image }} on ${{ matrix.os }}
-        run: docker run ${{ matrix.image }}
+      - name: Run ${{ matrix.images }} on ${{ matrix.os }}
+        run: docker run ${{ matrix.images }}
